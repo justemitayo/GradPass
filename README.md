@@ -28,3 +28,4 @@ npm run dev
 - React
 - Tailwind CSS
 # GradPass
+# GradPass
