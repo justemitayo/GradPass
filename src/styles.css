@@ -1,0 +1,311 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary-glow: var(--primary-glow);
+  --color-licensed: var(--licensed);
+  --color-licensed-foreground: var(--licensed-foreground);
+  --color-open: var(--open);
+  --color-open-foreground: var(--open-foreground);
+  --color-tint-cobalt: var(--tint-cobalt);
+  --color-tint-mint: var(--tint-mint);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-lilac: var(--tint-lilac);
+  --color-tint-rose: var(--tint-rose);
+  --color-glass: var(--glass-lo);
+  --color-glass-strong: var(--glass-hi);
+  --color-glass-border: var(--glass-border);
+  --shadow-glow: var(--shadow-glow-value);
+  --shadow-glass: var(--shadow-glass-value);
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.24 0.06 268);
+  --card: oklch(0.995 0.002 250);
+  --card-foreground: oklch(0.24 0.06 268);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.5 0.21 266);
+  --primary-glow: oklch(0.68 0.16 232);
+  --primary-foreground: oklch(0.99 0.005 250);
+  --secondary: oklch(0.96 0.015 250);
+  --secondary-foreground: oklch(0.3 0.09 266);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.45 0.05 262);
+  --accent: oklch(0.94 0.03 255);
+  --accent-foreground: oklch(0.3 0.12 266);
+  --destructive: oklch(0.58 0.22 22);
+  --destructive-foreground: oklch(0.99 0.005 250);
+  --border: oklch(0.5 0.06 262 / 14%);
+  --input: oklch(0.5 0.06 262 / 20%);
+  --ring: oklch(0.6 0.17 262);
+  --chart-1: oklch(0.55 0.2 266);
+  --chart-2: oklch(0.7 0.13 185);
+  --chart-3: oklch(0.75 0.14 60);
+  --chart-4: oklch(0.65 0.17 305);
+  --chart-5: oklch(0.68 0.17 10);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* License tags */
+  --licensed: oklch(0.92 0.055 262);
+  --licensed-foreground: oklch(0.36 0.17 266);
+  --open: oklch(0.92 0.07 165);
+  --open-foreground: oklch(0.36 0.1 165);
+
+  /* Tool tile tints */
+  --tint-cobalt: oklch(0.8 0.11 255);
+  --tint-mint: oklch(0.87 0.1 170);
+  --tint-peach: oklch(0.88 0.09 60);
+  --tint-lilac: oklch(0.83 0.1 300);
+  --tint-rose: oklch(0.85 0.09 10);
+
+  /* Clean frosted surfaces tuned for pure white background */
+  --glass-hi: oklch(1 0 0 / 92%);
+  --glass-lo: oklch(0.985 0.005 250 / 84%);
+  --glass-border: oklch(0.45 0.05 262 / 14%);
+  --glass-edge: oklch(1 0 0 / 95%);
+  --glass-edge-low: oklch(0.45 0.05 262 / 6%);
+  --shadow-glass-value:
+    0 18px 42px -28px oklch(0.3 0.1 266 / 26%), 0 2px 8px -2px oklch(0.3 0.06 266 / 8%);
+  --shadow-glow-value:
+    0 12px 30px -10px oklch(0.5 0.21 266 / 55%), inset 0 1px 0 0 oklch(1 0 0 / 45%);
+  --orb-1: oklch(0.78 0.14 255);
+  --orb-2: oklch(0.86 0.12 175);
+  --orb-3: oklch(0.88 0.1 55);
+  --orb-4: oklch(0.82 0.12 305);
+  --canvas-dot: oklch(0.5 0.08 262 / 22%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.045 268);
+  --foreground: oklch(0.97 0.01 250);
+  --card: oklch(0.23 0.05 268);
+  --card-foreground: oklch(0.97 0.01 250);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.68 0.17 262);
+  --primary-glow: oklch(0.78 0.13 225);
+  --primary-foreground: oklch(0.16 0.04 268);
+  --secondary: oklch(0.29 0.05 266);
+  --secondary-foreground: oklch(0.97 0.01 250);
+  --muted: oklch(0.29 0.05 266);
+  --muted-foreground: oklch(0.75 0.04 258);
+  --accent: oklch(0.33 0.08 266);
+  --accent-foreground: oklch(0.97 0.01 250);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.16 0.04 268);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.68 0.17 262);
+  --licensed: oklch(0.36 0.1 264);
+  --licensed-foreground: oklch(0.9 0.06 262);
+  --open: oklch(0.36 0.07 165);
+  --open-foreground: oklch(0.91 0.08 165);
+  --tint-cobalt: oklch(0.5 0.14 258);
+  --tint-mint: oklch(0.5 0.1 170);
+  --tint-peach: oklch(0.55 0.1 60);
+  --tint-lilac: oklch(0.5 0.12 300);
+  --tint-rose: oklch(0.52 0.12 10);
+  --glass-hi: oklch(1 0 0 / 14%);
+  --glass-lo: oklch(1 0 0 / 6%);
+  --glass-border: oklch(1 0 0 / 18%);
+  --glass-edge: oklch(1 0 0 / 28%);
+  --glass-edge-low: oklch(1 0 0 / 6%);
+  --shadow-glass-value: 0 24px 60px -28px oklch(0 0 0 / 70%);
+  --shadow-glow-value:
+    0 12px 30px -10px oklch(0.68 0.17 262 / 55%), inset 0 1px 0 0 oklch(1 0 0 / 30%);
+  --orb-1: oklch(0.45 0.18 262);
+  --orb-2: oklch(0.45 0.12 190);
+  --orb-3: oklch(0.45 0.12 40);
+  --orb-4: oklch(0.42 0.16 305);
+  --canvas-dot: oklch(1 0 0 / 14%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Liquid glass surfaces */
+@utility glass {
+  background: linear-gradient(140deg, var(--glass-hi), var(--glass-lo));
+  backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    inset 0 -1px 0 0 var(--glass-edge-low),
+    var(--shadow-glass-value);
+}
+
+@utility glass-strong {
+  background: linear-gradient(140deg, oklch(from var(--glass-hi) l c h / 88%), var(--glass-hi));
+  backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-edge),
+    var(--shadow-glass-value);
+}
+
+@utility glass-chip {
+  background: linear-gradient(140deg, var(--glass-hi), var(--glass-lo));
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-edge);
+}
+
+/* Curved highlight, like light catching the rim of a lens */
+@utility glass-sheen {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 60% at 10% 0%, oklch(1 0 0 / 55%), transparent 60%),
+      radial-gradient(80% 50% at 100% 100%, oklch(1 0 0 / 22%), transparent 70%);
+  }
+}
+
+@utility canvas-grid {
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.75;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6vw, -5vh, 0) scale(1.15);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .animate-rise {
+    animation: none;
+  }
+}
