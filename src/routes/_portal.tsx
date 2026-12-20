@@ -89,9 +89,6 @@ function PortalLayout() {
             >
               <Search className="size-4" />
               <span className="hidden xl:inline">Search…</span>
-              <kbd className="hidden rounded bg-background/60 px-1.5 py-0.5 text-[10px] font-semibold xl:inline">
-                ⌘K
-              </kbd>
             </Button>
 
             <Button
@@ -147,7 +144,7 @@ function PortalLayout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 pt-10">
+      <main className="mx-auto w-100% max-w-6xl flex-1 px-4 pb-8 pt-10">
         <Outlet />
       </main>
 

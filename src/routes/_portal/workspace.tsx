@@ -205,22 +205,6 @@ function WorkspacePage() {
             </dl>
 
             <div className="space-y-2">
-              <Label htmlFor="res-course">Course folder</Label>
-              <Select value={course} onValueChange={setCourse}>
-                <SelectTrigger id="res-course" className="glass-chip h-11 rounded-2xl px-4">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="rounded-2xl">
-                  {courses.map((c) => (
-                    <SelectItem key={c.code} value={c.code}>
-                      {c.code} — {c.title}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2">
               <Label htmlFor="res-note">Assignment or team note (optional)</Label>
               <Textarea
                 id="res-note"

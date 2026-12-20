@@ -33,7 +33,7 @@ export class ApiError extends Error {
   }
 }
 
-export const DEMO_VERIFICATION_CODE = "246810";
+export const DEMO_VERIFICATION_CODE = "123456";
 
 export interface ToolFilterParams {
   q?: string | undefined;

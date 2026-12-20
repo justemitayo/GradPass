@@ -20,7 +20,6 @@ import { Route as PortalLibraryRouteImport } from './routes/_portal/library'
 import { Route as PortalProjectsRouteImport } from './routes/_portal/projects'
 import { Route as PortalRequestsRouteImport } from './routes/_portal/requests'
 import { Route as PortalWorkspaceRouteImport } from './routes/_portal/workspace'
-import { Route as LaunchToolIdRouteImport } from './routes/launch.$toolId'
 import { Route as PortalToolsToolIdRouteImport } from './routes/_portal/tools.$toolId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -77,11 +76,6 @@ const PortalWorkspaceRoute = PortalWorkspaceRouteImport.update({
   path: '/workspace',
   getParentRoute: () => PortalRoute,
 } as any)
-const LaunchToolIdRoute = LaunchToolIdRouteImport.update({
-  id: '/launch/$toolId',
-  path: '/launch/$toolId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PortalToolsToolIdRoute = PortalToolsToolIdRouteImport.update({
   id: '/tools/$toolId',
   path: '/tools/$toolId',
@@ -99,7 +93,6 @@ export interface FileRoutesByFullPath {
   '/projects': typeof PortalProjectsRoute
   '/requests': typeof PortalRequestsRoute
   '/workspace': typeof PortalWorkspaceRoute
-  '/launch/$toolId': typeof LaunchToolIdRoute
   '/tools/$toolId': typeof PortalToolsToolIdRoute
 }
 export interface FileRoutesByTo {
@@ -113,7 +106,6 @@ export interface FileRoutesByTo {
   '/projects': typeof PortalProjectsRoute
   '/requests': typeof PortalRequestsRoute
   '/workspace': typeof PortalWorkspaceRoute
-  '/launch/$toolId': typeof LaunchToolIdRoute
   '/tools/$toolId': typeof PortalToolsToolIdRoute
 }
 export interface FileRoutesById {
@@ -129,7 +121,6 @@ export interface FileRoutesById {
   '/_portal/projects': typeof PortalProjectsRoute
   '/_portal/requests': typeof PortalRequestsRoute
   '/_portal/workspace': typeof PortalWorkspaceRoute
-  '/launch/$toolId': typeof LaunchToolIdRoute
   '/_portal/tools/$toolId': typeof PortalToolsToolIdRoute
 }
 export interface FileRouteTypes {
@@ -145,7 +136,6 @@ export interface FileRouteTypes {
     | '/projects'
     | '/requests'
     | '/workspace'
-    | '/launch/$toolId'
     | '/tools/$toolId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -159,7 +149,6 @@ export interface FileRouteTypes {
     | '/projects'
     | '/requests'
     | '/workspace'
-    | '/launch/$toolId'
     | '/tools/$toolId'
   id:
     | '__root__'
@@ -174,7 +163,6 @@ export interface FileRouteTypes {
     | '/_portal/projects'
     | '/_portal/requests'
     | '/_portal/workspace'
-    | '/launch/$toolId'
     | '/_portal/tools/$toolId'
   fileRoutesById: FileRoutesById
 }
@@ -184,7 +172,6 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
-  LaunchToolIdRoute: typeof LaunchToolIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -266,13 +253,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalWorkspaceRouteImport
       parentRoute: typeof PortalRoute
     }
-    '/launch/$toolId': {
-      id: '/launch/$toolId'
-      path: '/launch/$toolId'
-      fullPath: '/launch/$toolId'
-      preLoaderRoute: typeof LaunchToolIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_portal/tools/$toolId': {
       id: '/_portal/tools/$toolId'
       path: '/tools/$toolId'
@@ -312,7 +292,6 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   VerifyEmailRoute: VerifyEmailRoute,
-  LaunchToolIdRoute: LaunchToolIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
