@@ -91,8 +91,7 @@ function Index() {
     try {
       const response = await authApi.login({ email, password: "password123" });
       setSession(response.user, response.token);
-      toast.success(`Signed in as ${response.user.firstName}`);
-      void navigate({ to: "/library" });
+      void navigate({ to: "/login" });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not sign in.");
     } finally {
