@@ -96,7 +96,7 @@ function LoginPage() {
             Use your university email to open your library, project folders, and student ID.
           </p>
 
-          {/* <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
             <div className="space-y-2">
               <Label htmlFor="login-email">School email</Label>
               <Input
@@ -165,7 +165,7 @@ function LoginPage() {
                 </>
               )}
             </Button>
-          </form> */}
+          </form>
 
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Preview mode: demo credentials are pre-filled and stored only in your browser.
