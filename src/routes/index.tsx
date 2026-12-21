@@ -191,9 +191,6 @@ function Index() {
                 <ArrowRight />
               </Button>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                <Link to="/register" className="font-semibold text-primary hover:underline">
-                  New student? Register
-                </Link>
                 <Link to="/login" className="hover:text-foreground hover:underline">
                   Use password sign-in
                 </Link>

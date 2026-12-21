@@ -14,7 +14,7 @@
   - **Forms & Validation**: React Hook Form + Zod (`@hookform/resolvers`)
   - **Notifications & OTP**: Sonner (`toast`), `input-otp`
   - **Testing**: Vitest + Testing Library
-- **Frontend Architecture**: File-based routes under `src/routes/`. Authenticated/portal pages share a pathless layout (`src/routes/_portal.tsx`) with a sticky glass header, `SearchModal`, workspace queue badge, mobile bottom tab bar, and shared `Footer`. Full-screen tool sessions sit outside `_portal` at `src/routes/launch.$toolId.tsx` so they occupy `100dvh`. Public auth routes (`/login`, `/register`, `/verify-email`) use the glass card shell over `Backdrop`.
+- **Frontend Architecture**: File-based routes under `src/routes/`. Authenticated/portal pages share a pathless layout (`src/routes/_portal.tsx`) with a sticky glass header, `SearchModal`, workspace queue badge, mobile bottom tab bar, and shared `Footer`. Full-screen tool sessions sit outside `_portal` at `src/routes/launch.$toolId.tsx` so they occupy `100dvh`. Public auth routes (`/login`,  `/verify-email`) use the glass card shell over `Backdrop`.
 - **Overall Design Direction**: **Liquid Glass** — soft animated pastel gradient orbs behind translucent frosted panels (`glass`, `glass-strong`, `glass-chip`, `glass-sheen`), pill navigation, crisp `Bricolage Grotesque` display typography paired with `Figtree` body text, and cobalt-to-sky primary glow accents.
 
 ---
@@ -24,9 +24,7 @@
 | Route             | Layout      | Page             | Description                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | ----------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/`               | Public      | Home             | Landing page with tool discovery showcase, quick school-email sign-in card, problem/solution grid, department preview, and shared footer.                                                                                                                                                                                                          |
-| `/login`          | Public      | Login            | Dedicated password sign-in form with Zod validation, show/hide password toggle, error alerts, and `redirect` query support.                                                                                                                                                                                                                        |
-| `/register`       | Public      | Register         | Student onboarding form (full name, school email, department, level, password + confirm) that creates an unverified session and redirects to `/verify-email`.                                                                                                                                                                                      |
-| `/verify-email`   | Public      | Verify Email     | 6-digit OTP verification using `input-otp`, resend cooldown timer, preview code helper (`246810`), and verified confirmation state.                                                                                                                                                                                                                |
+| `/login`          | Public      | Login            | Dedicated password sign-in form with Zod validation, show/hide password toggle, error alerts, and `redirect` query support.                                                                                                                                                                                                     
 | `/library`        | `_portal`   | Software Library | Tool catalog with React Query fetching, skeleton loading, debounced/URL-synced search (`q`), license segmented filter (`license`), category chips (`cat`), `⌘K` modal trigger, recent projects strip, and `ToolCard` grid.                                                                                                                         |
 | `/tools/$toolId`  | `_portal`   | Tool Details     | SSR-loaded software detail page with **access edition / variant selector** (`Cloud browser session`, `Local EDU license key`, `Group lab block`), hour & seat steppers, **Add to session queue**, **Launch in browser**, guides list, live seat progress bar, course mapping, related tools, and JSON-LD `SoftwareApplication` + `BreadcrumbList`. |
 | `/workspace`      | `_portal`   | Session Queue    | Queue and reservation checkout page (GradPass equivalent of a cart). Lists `WorkspaceItemCard` items with `-` / `+` hour and seat steppers, remove/clear actions, summary totals, course folder selector, assignment note, submit mutation, confirmation view, and empty state.                                                                    |
@@ -107,8 +105,6 @@ All reusable GradPass components live in `src/components/gradpass/`, built on pr
 - **Increase or decrease hours / seats**: Stepper buttons on `/tools/$toolId` and `WorkspaceItemCard` update hours (`1–12`) or seats (`1–variant.maxSeats`), disabling buttons cleanly at min/max bounds.
 - **Select tool variations (access editions)**: On `/tools/$toolId`, users switch between `Cloud browser session`, `Local EDU license key`, and `Group lab block` (or open-source equivalents). Defaults for hours and max seats update dynamically and propagate to both queue items and `/launch/$toolId?variant=...`.
 - **Search and filter tools**: On `/library`, typing in search updates URL param `q`, clicking license pills updates `license`, and clicking subject chips updates `cat` (via TanStack Router `replace: true`). Pressing `⌘K`/`Ctrl+K` anywhere in `_portal` opens `SearchModal` across tools, projects, and courses.
-- **Register and log in**: `/register` validates with Zod and calls `authApi.register`, creating an unverified session and navigating to `/verify-email`. `/login` validates credentials, stores session + token in `useAuthStore`, and redirects to `redirect` or `/library`.
-- **Verify email**: `/verify-email` accepts a 6-digit OTP via `input-otp`, supports resend with a 30-second cooldown, verifies against `authApi.verifyEmail` (preview code `246810`), flips `user.emailVerified = true`, and unlocks `/library`.
 - **Submit reservation (place order)**: On `/workspace`, users pick a course folder, add an optional team note, and submit. `useCreateOrderMutation` persists the reservation, clears the queue, updates the `orders` query cache, and displays a confirmation card with reference number (`GP-2026-XXXX`).
 - **View reservation history**: `/identity` fetches `useOrdersQuery` and lists every submitted reservation with status badge, reference ID, course, tools/editions, hours, seats, and notes.
 
@@ -136,7 +132,7 @@ All endpoints currently use a typed in-memory mock adapter seeded from `src/lib/
 | Method  | Endpoint                        | Auth     | Payload / Query                                | Response                 |
 | ------- | ------------------------------- | -------- | ---------------------------------------------- | ------------------------ |
 | `POST`  | `/api/auth/login`               | Public   | `{ email, password }`                          | `{ user, token }`        |
-| `POST`  | `/api/auth/register`            | Public   | `{ name, email, department, level, password }` | `{ user, token }`        |
+          | Public   | `{ name, email, department, level, password }` | `{ user, token }`        |
 | `POST`  | `/api/auth/verify-email`        | Session  | `{ email, code }`                              | `{ verified, user }`     |
 | `POST`  | `/api/auth/resend-verification` | Session  | `{ email }`                                    | `{ sent: true }`         |
 | `POST`  | `/api/auth/logout`              | Bearer   | —                                              | `{ ok: true }`           |
@@ -191,7 +187,6 @@ src/
 │   ├── _portal/           # Signed-in pages (library, tools.$toolId, workspace, projects, requests, identity, admin)
 │   ├── index.tsx          # Public landing page
 │   ├── login.tsx          # Sign in
-│   ├── register.tsx       # Registration
 │   ├── verify-email.tsx   # OTP email verification
 │   └── launch.$toolId.tsx # Full-screen browser session (outside _portal)
 ├── stores/

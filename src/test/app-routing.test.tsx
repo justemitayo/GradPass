@@ -13,8 +13,6 @@ describe("App routing", () => {
     const paths = [
       "/",
       "/login",
-      "/register",
-      "/verify-email",
       "/library",
       "/tools/autocad",
       "/workspace",

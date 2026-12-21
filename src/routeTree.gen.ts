@@ -12,8 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PortalRouteImport } from './routes/_portal'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as PortalAdminRouteImport } from './routes/_portal/admin'
 import { Route as PortalIdentityRouteImport } from './routes/_portal/identity'
 import { Route as PortalLibraryRouteImport } from './routes/_portal/library'
@@ -34,16 +32,6 @@ const PortalRoute = PortalRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VerifyEmailRoute = VerifyEmailRouteImport.update({
-  id: '/verify-email',
-  path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortalAdminRoute = PortalAdminRouteImport.update({
@@ -85,8 +73,6 @@ const PortalToolsToolIdRoute = PortalToolsToolIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/register': typeof RegisterRoute
-  '/verify-email': typeof VerifyEmailRoute
   '/admin': typeof PortalAdminRoute
   '/identity': typeof PortalIdentityRoute
   '/library': typeof PortalLibraryRoute
@@ -98,8 +84,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/register': typeof RegisterRoute
-  '/verify-email': typeof VerifyEmailRoute
   '/admin': typeof PortalAdminRoute
   '/identity': typeof PortalIdentityRoute
   '/library': typeof PortalLibraryRoute
@@ -113,8 +97,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_portal': typeof PortalRouteWithChildren
   '/login': typeof LoginRoute
-  '/register': typeof RegisterRoute
-  '/verify-email': typeof VerifyEmailRoute
   '/_portal/admin': typeof PortalAdminRoute
   '/_portal/identity': typeof PortalIdentityRoute
   '/_portal/library': typeof PortalLibraryRoute
@@ -128,8 +110,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
-    | '/register'
-    | '/verify-email'
     | '/admin'
     | '/identity'
     | '/library'
@@ -141,8 +121,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
-    | '/register'
-    | '/verify-email'
     | '/admin'
     | '/identity'
     | '/library'
@@ -155,8 +133,6 @@ export interface FileRouteTypes {
     | '/'
     | '/_portal'
     | '/login'
-    | '/register'
-    | '/verify-email'
     | '/_portal/admin'
     | '/_portal/identity'
     | '/_portal/library'
@@ -170,8 +146,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PortalRoute: typeof PortalRouteWithChildren
   LoginRoute: typeof LoginRoute
-  RegisterRoute: typeof RegisterRoute
-  VerifyEmailRoute: typeof VerifyEmailRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -195,20 +169,6 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/verify-email': {
-      id: '/verify-email'
-      path: '/verify-email'
-      fullPath: '/verify-email'
-      preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_portal/admin': {
@@ -290,8 +250,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PortalRoute: PortalRouteWithChildren,
   LoginRoute: LoginRoute,
-  RegisterRoute: RegisterRoute,
-  VerifyEmailRoute: VerifyEmailRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

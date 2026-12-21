@@ -46,19 +46,6 @@ export interface LoginPayload {
   password: string;
 }
 
-export interface RegisterPayload {
-  name: string;
-  email: string;
-  department: string;
-  level: string;
-  password: string;
-}
-
-export interface VerifyEmailPayload {
-  email: string;
-  code: string;
-}
-
 export interface AuthResponse {
   user: UserAccount;
   token: string;
@@ -137,56 +124,6 @@ export const authApi = {
         };
     currentAccount = user;
     return { user, token: `gp_tok_${Date.now().toString(36)}` };
-  },
-
-  /** POST /api/auth/register */
-  async register(payload: RegisterPayload): Promise<AuthResponse> {
-    await delay(380);
-    const email = payload.email.trim().toLowerCase();
-    const fullName = payload.name.trim();
-    const firstName = fullName.split(/\s+/)[0] ?? fullName;
-    const user: UserAccount = {
-      id: `u-${Date.now().toString(36)}`,
-      name: fullName,
-      firstName,
-      initials: buildInitials(fullName),
-      email,
-      school: "FUTA",
-      department: payload.department,
-      level: payload.level,
-      studentId: `NFU/STU/${new Date().getFullYear().toString().slice(-2)}/${Math.floor(1000 + Math.random() * 9000)}`,
-      validUntil: "Sept 2028",
-      emailVerified: false,
-      role: "student",
-    };
-    currentAccount = user;
-    return { user, token: `gp_tok_${Date.now().toString(36)}` };
-  },
-
-  /** POST /api/auth/verify-email */
-  async verifyEmail(
-    payload: VerifyEmailPayload,
-  ): Promise<{ verified: boolean; user: UserAccount }> {
-    await delay(300);
-    if (payload.code.trim() !== DEMO_VERIFICATION_CODE) {
-      throw new ApiError(
-        `Invalid verification code. Use ${DEMO_VERIFICATION_CODE} for this preview.`,
-        400,
-        "INVALID_OTP",
-      );
-    }
-    currentAccount = {
-      ...currentAccount,
-      email: payload.email.trim().toLowerCase(),
-      emailVerified: true,
-    };
-    return { verified: true, user: { ...currentAccount } };
-  },
-
-  /** POST /api/auth/resend-verification */
-  async resendVerification(_email: string): Promise<{ sent: true }> {
-    await delay(240);
-    return { sent: true };
   },
 
   /** POST /api/auth/logout */

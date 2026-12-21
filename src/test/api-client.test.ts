@@ -23,26 +23,6 @@ describe("api-client", () => {
     expect(cad.map((t) => t.id)).toContain("autocad");
   });
 
-  it("registers a user and verifies email with OTP code", async () => {
-    const reg = await authApi.register({
-      name: "Ada Obi",
-      email: "ada.obi@stu.futa.edu",
-      department: "Civil Engineering",
-      level: "300 Level",
-      password: "password123",
-    });
-    expect(reg.user.emailVerified).toBe(false);
-
-    await expect(authApi.verifyEmail({ email: reg.user.email, code: "000000" })).rejects.toThrow();
-
-    const verified = await authApi.verifyEmail({
-      email: reg.user.email,
-      code: DEMO_VERIFICATION_CODE,
-    });
-    expect(verified.verified).toBe(true);
-    expect(verified.user.emailVerified).toBe(true);
-  });
-
   it("creates tool requests and toggles votes", async () => {
     const created = await requestsApi.create({
       tool: "Rhino 8",

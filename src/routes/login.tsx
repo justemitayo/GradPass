@@ -82,9 +82,6 @@ function LoginPage() {
           <Link to="/" aria-label="GradPass home">
             <Logo />
           </Link>
-          <Button asChild variant="glass" size="sm" className="rounded-full px-4">
-            <Link to="/register">Create account</Link>
-          </Button>
         </div>
       </header>
 
@@ -99,7 +96,7 @@ function LoginPage() {
             Use your university email to open your library, project folders, and student ID.
           </p>
 
-          <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+          {/* <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
             <div className="space-y-2">
               <Label htmlFor="login-email">School email</Label>
               <Input
@@ -168,14 +165,8 @@ function LoginPage() {
                 </>
               )}
             </Button>
-          </form>
+          </form> */}
 
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            New to GradPass?{" "}
-            <Link to="/register" className="font-semibold text-primary hover:underline">
-              Verify your student account
-            </Link>
-          </p>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Preview mode: demo credentials are pre-filled and stored only in your browser.
           </p>
