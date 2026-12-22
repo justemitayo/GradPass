@@ -79,13 +79,7 @@ function Identity() {
                   <BadgeCheck className="size-3.5" /> Verified student
                 </span>
               ) : (
-                <Link
-                  to="/verify-email"
-                  search={{ email: user.email }}
-                  className="inline-flex items-center gap-1 rounded-full bg-licensed px-2.5 py-1 text-xs font-semibold text-licensed-foreground hover:underline"
-                >
-                  Verify email
-                </Link>
+                <></>
               )}
             </div>
             <p className="mt-10 font-display text-3xl font-semibold tracking-tight">{user.name}</p>
@@ -98,7 +92,7 @@ function Identity() {
                 <dd className="font-semibold">{user.school}</dd>
               </div>
               <div>
-                <dt className="text-xs text-muted-foreground">Student ID</dt>
+                <dt className="text-xs text-muted-foreground">Matric No</dt>
                 <dd className="font-semibold">{user.studentId}</dd>
               </div>
               <div className="col-span-2">

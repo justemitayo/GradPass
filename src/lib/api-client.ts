@@ -44,6 +44,7 @@ export interface ToolFilterParams {
 export interface LoginPayload {
   email: string;
   password: string;
+  studentId: string;
 }
 
 export interface AuthResponse {

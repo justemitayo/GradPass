@@ -82,6 +82,7 @@ function Index() {
   const navigate = useNavigate();
   const setSession = useAuthStore((state) => state.setSession);
   const [email, setEmail] = useState(student.email);
+  const [studentId, setStudentId] = useState(student.studentId);
   const [loading, setLoading] = useState(false);
   const showcase = tools.slice(0, 6);
 
@@ -89,7 +90,7 @@ function Index() {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await authApi.login({ email, password: "password123" });
+      const response = await authApi.login({ email, password: "password123", studentId });
       setSession(response.user, response.token);
       void navigate({ to: "/login" });
     } catch (error) {

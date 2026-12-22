@@ -22,6 +22,7 @@ const description =
 const loginSchema = z.object({
   email: z.string().email("Enter a valid school email address."),
   password: z.string().min(6, "Password must be at least 6 characters."),
+  studentId: z.string().min(6, "Enter metric correct number."),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -55,6 +56,7 @@ function LoginPage() {
     defaultValues: {
       email: student.email,
       password: "password123",
+      studentId: "ENG/22/0417",
     },
   });
 
@@ -111,6 +113,16 @@ function LoginPage() {
                   {form.formState.errors.email.message}
                 </p>
               ) : null}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="login-email">Matric No</Label>
+              <Input
+                id="login-studentId"
+                type="text"
+                className="glass-chip h-11 rounded-2xl px-4"
+                {...form.register("studentId")}
+              />
             </div>
 
             <div className="space-y-2">

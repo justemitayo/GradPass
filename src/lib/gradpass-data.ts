@@ -93,7 +93,7 @@ export const student: UserAccount = {
   school: "FUTA",
   department: "Civil Engineering",
   level: "300 Level",
-  studentId: "NFU/ENG/22/0417",
+  studentId: "ENG/22/0417",
   validUntil: "Sept 2027",
   emailVerified: true,
   role: "student",
